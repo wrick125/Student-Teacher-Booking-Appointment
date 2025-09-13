@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/admin.css" />
+    <script type="module" src="../../js/config/firebase-config.js"></script>
+    <script type="module" src="../../js/utils/logger.js"></script>
+    <script type="module" src="../../js/modules/admin/admin-dashboard.js" defer></script>
+</head>
+<body>
+    <header class="app-header">
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <a href="/src/pages/admin/add-teacher.html">Add Teacher</a>
+            <a href="/src/pages/admin/manage-students.html">Manage Students</a>
+            <button id="logoutBtn" class="btn">Logout</button>
+        </nav>
+    </header>
+    <main class="container">
+        <section>
+            <h2>Overview</h2>
+            <p>Manage teachers and student approvals.</p>
+        </section>
+    </main>
+</body>
+</html>
+
+

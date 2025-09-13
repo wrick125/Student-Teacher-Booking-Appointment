@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/student.css" />
+    <script type="module" src="../../js/config/firebase-config.js"></script>
+    <script type="module" src="../../js/utils/logger.js"></script>
+    <script type="module" src="../../js/modules/student/student-dashboard.js" defer></script>
+</head>
+<body>
+    <header class="app-header">
+        <h1>Student Dashboard</h1>
+        <nav>
+            <a href="/src/pages/student/book-appointment.html">Book Appointment</a>
+            <a href="/src/pages/student/search-teachers.html">Search Teachers</a>
+            <button id="logoutBtn" class="btn">Logout</button>
+        </nav>
+    </header>
+    <main class="container">
+        <section>
+            <h2>Overview</h2>
+            <p>Book appointments and message teachers.</p>
+        </section>
+    </main>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduBooking</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/student.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="../../../assets/images/logo.png" alt="Logo" class="logo-img">
+                    <h1>EduBooking</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <span class="close" onclick="closeComposeMessage()">&times;</span>
+            </div>
+            <form id="composeMessageForm" class="modal-body">
+                <div class="input-group">
+                    <label for="messageTeacher">To Teacher</label>
+                    <select id="messageTeacher" required>
+                        <option value="">Select Teacher</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="messageSubject">Subject</label>
+                    <input type="text" id="messageSubject" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="messageContent">Message</label>
+                    <textarea id="messageContent" rows="6" required></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeComposeMessage()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="../../js/config/firebase-config.js"></script>
+    <script type="module" src="../../js/utils/logger.js"></script>
+    <script type="module" src="../../js/utils/auth.js"></script>
+    <script type="module" src="../../js/utils/common.js"></script>
+    <script type="module" src="../../js/modules/student/student-dashboard.js"></script>
+    <script type="module" src="../../js/modules/student/appointment-booking.js"></script>
+    <script type="module" src="../../js/modules/student/teacher-search.js"></script>
+</body>
+</html>user-name" id="userName">Loading...</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar Navigation -->
+                <aside class="dashboard-sidebar">
+                    <nav class="sidebar-nav">
+                        <ul>
+                            <li class="nav-item active">
+                                <a href="#" onclick="showSection('overview')" class="nav-link">
+                                    <span class="nav-icon">📊</span>
+                                    <span class="nav-text">Overview</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" onclick="showSection('search')" class="nav-link">
+                                    <span class="nav-icon">🔍</span>
+                                    <span class="nav-text">Search Teachers</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" onclick="showSection('book')" class="nav-link">
+                                    <span class="nav-icon">📅</span>
+                                    <span class="nav-text">Book Appointment</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" onclick="showSection('appointments')" class="nav-link">
+                                    <span class="nav-icon">📋</span>
+                                    <span class="nav-text">My Appointments</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" onclick="showSection('messages')" class="nav-link">
+                                    <span class="nav-icon">💬</span>
+                                    <span class="nav-text">Messages</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" onclick="showSection('profile')" class="nav-link">
+                                    <span class="nav-icon">👤</span>
+                                    <span class="nav-text">Profile</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Main Dashboard Content -->
+                <div class="dashboard-content">
+                    <!-- Overview Section -->
+                    <section id="overview-section" class="content-section active">
+                        <div class="section-header">
+                            <h2>Dashboard Overview</h2>
+                            <p>Welcome back! Here's what's happening with your appointments.</p>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">📅</div>
+                                <div class="stat-content">
+                                    <h3 id="totalAppointments">0</h3>
+                                    <p>Total Appointments</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">⏳</div>
+                                <div class="stat-content">
+                                    <h3 id="pendingAppointments">0</h3>
+                                    <p>Pending Approval</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">✅</div>
+                                <div class="stat-content">
+                                    <h3 id="approvedAppointments">0</h3>
+                                    <p>Approved</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🎯</div>
+                                <div class="stat-content">
+                                    <h3 id="upcomingAppointments">0</h3>
+                                    <p>Upcoming</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activities -->
+                        <div class="dashboard-widgets">
+                            <div class="widget">
+                                <div class="widget-header">
+                                    <h3>Upcoming Appointments</h3>
+                                    <a href="#" onclick="showSection('appointments')" class="widget-link">View All</a>
+                                </div>
+                                <div class="widget-content">
+                                    <div id="upcomingAppointmentsList" class="appointment-list">
+                                        <div class="loading-placeholder">Loading upcoming appointments...</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="widget">
+                                <div class="widget-header">
+                                    <h3>Recent Messages</h3>
+                                    <a href="#" onclick="showSection('messages')" class="widget-link">View All</a>
+                                </div>
+                                <div class="widget-content">
+                                    <div id="recentMessagesList" class="message-list">
+                                        <div class="loading-placeholder">Loading recent messages...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Search Teachers Section -->
+                    <section id="search-section" class="content-section">
+                        <div class="section-header">
+                            <h2>Search Teachers</h2>
+                            <p>Find the right teacher for your needs.</p>
+                        </div>
+
+                        <div class="search-container">
+                            <div class="search-filters">
+                                <div class="filter-group">
+                                    <label for="searchQuery">Search by Name or Subject</label>
+                                    <input type="text" id="searchQuery" placeholder="Enter teacher name or subject">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="departmentFilter">Department</label>
+                                    <select id="departmentFilter">
+                                        <option value="">All Departments</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Biology">Biology</option>
+                                        <option value="English">English</option>
+                                        <option value="History">History</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <button class="btn btn-primary" onclick="searchTeachers()">Search</button>
+                                </div>
+                            </div>
+
+                            <div id="teacherResults" class="teacher-results">
+                                <div class="loading-placeholder">Enter search criteria to find teachers</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Book Appointment Section -->
+                    <section id="book-section" class="content-section">
+                        <div class="section-header">
+                            <h2>Book Appointment</h2>
+                            <p>Schedule a meeting with your teacher.</p>
+                        </div>
+
+                        <div id="bookingContainer">
+                            <div class="booking-step" id="selectTeacherStep">
+                                <h3>Step 1: Select Teacher</h3>
+                                <div class="teacher-selection">
+                                    <div id="availableTeachers" class="teacher-grid">
+                                        <div class="loading-placeholder">Loading available teachers...</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="booking-step hidden" id="selectTimeStep">
+                                <h3>Step 2: Select Date & Time</h3>
+                                <div class="time-selection">
+                                    <div class="date-picker">
+                                        <label for="appointmentDate">Select Date</label>
+                                        <input type="date" id="appointmentDate" min="" onchange="loadTimeSlots()">
+                                    </div>
+                                    <div class="time-slots">
+                                        <label>Available Time Slots</label>
+                                        <div id="timeSlots" class="time-grid">
+                                            <div class="placeholder">Select a date to see available times</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="booking-step hidden" id="appointmentDetailsStep">
+                                <h3>Step 3: Appointment Details</h3>
+                                <form id="appointmentForm" class="appointment-form">
+                                    <div class="form-row">
+                                        <div class="input-group">
+                                            <label for="appointmentPurpose">Purpose of Meeting</label>
+                                            <select id="appointmentPurpose" required>
+                                                <option value="">Select purpose</option>
+                                                <option value="Academic Discussion">Academic Discussion</option>
+                                                <option value="Project Guidance">Project Guidance</option>
+                                                <option value="Career Counseling">Career Counseling</option>
+                                                <option value="Assignment Help">Assignment Help</option>
+                                                <option value="General Query">General Query</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="appointmentDuration">Duration (minutes)</label>
+                                            <select id="appointmentDuration" required>
+                                                <option value="30">30 minutes</option>
+                                                <option value="60" selected>60 minutes</option>
+                                                <option value="90">90 minutes</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="appointmentMessage">Message to Teacher</label>
+                                        <textarea 
+                                            id="appointmentMessage" 
+                                            rows="4" 
+                                            placeholder="Please provide details about what you'd like to discuss..."
+                                            required
+                                        ></textarea>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" onclick="resetBooking()">Start Over</button>
+                                        <button type="submit" class="btn btn-primary">Book Appointment</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- My Appointments Section -->
+                    <section id="appointments-section" class="content-section">
+                        <div class="section-header">
+                            <h2>My Appointments</h2>
+                            <p>Manage your appointment schedule.</p>
+                        </div>
+
+                        <div class="appointments-container">
+                            <div class="appointment-filters">
+                                <div class="filter-tabs">
+                                    <button class="filter-tab active" onclick="filterAppointments('all')">All</button>
+                                    <button class="filter-tab" onclick="filterAppointments('pending')">Pending</button>
+                                    <button class="filter-tab" onclick="filterAppointments('approved')">Approved</button>
+                                    <button class="filter-tab" onclick="filterAppointments('completed')">Completed</button>
+                                    <button class="filter-tab" onclick="filterAppointments('cancelled')">Cancelled</button>
+                                </div>
+                            </div>
+
+                            <div id="appointmentsList" class="appointments-list">
+                                <div class="loading-placeholder">Loading your appointments...</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Messages Section -->
+                    <section id="messages-section" class="content-section">
+                        <div class="section-header">
+                            <h2>Messages</h2>
+                            <p>Communication with your teachers.</p>
+                        </div>
+
+                        <div class="messages-container">
+                            <div class="message-actions">
+                                <button class="btn btn-primary" onclick="showComposeMessage()">
+                                    ✉️ Compose Message
+                                </button>
+                            </div>
+
+                            <div id="messagesList" class="messages-list">
+                                <div class="loading-placeholder">Loading your messages...</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Profile Section -->
+                    <section id="profile-section" class="content-section">
+                        <div class="section-header">
+                            <h2>My Profile</h2>
+                            <p>Manage your personal information.</p>
+                        </div>
+
+                        <div class="profile-container">
+                            <form id="profileForm" class="profile-form">
+                                <div class="form-section">
+                                    <h3>Personal Information</h3>
+                                    <div class="form-row">
+                                        <div class="input-group">
+                                            <label for="profileName">Full Name</label>
+                                            <input type="text" id="profileName" required>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="profileEmail">Email Address</label>
+                                            <input type="email" id="profileEmail" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h3>Academic Information</h3>
+                                    <div class="form-row">
+                                        <div class="input-group">
+                                            <label for="profileStudentId">Student ID</label>
+                                            <input type="text" id="profileStudentId" readonly>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="profileDepartment">Department</label>
+                                            <select id="profileDepartment" required>
+                                                <option value="">Select Department</option>
+                                                <option value="Computer Science">Computer Science</option>
+                                                <option value="Mathematics">Mathematics</option>
+                                                <option value="Physics">Physics</option>
+                                                <option value="Chemistry">Chemistry</option>
+                                                <option value="Biology">Biology</option>
+                                                <option value="English">English</option>
+                                                <option value="History">History</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h3>Contact Information</h3>
+                                    <div class="form-row">
+                                        <div class="input-group">
+                                            <label for="profilePhone">Phone Number</label>
+                                            <input type="tel" id="profilePhone">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Compose Message Modal -->
+    <div id="composeMessageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Compose Message</h2>
+                <span class="

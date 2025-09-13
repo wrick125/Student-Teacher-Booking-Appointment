@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student-Teacher Appointment Booking System</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <div class="logo">
+                    <h1>EduBooking</h1>
+                </div>
+                <nav class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Student-Teacher Appointment Booking System</h1>
+                <p class="hero-subtitle">Streamline your academic appointments with our easy-to-use booking system</p>
+                
+                <!-- Login Options -->
+                <div class="login-options">
+                    <div class="login-card" data-role="admin">
+                        <div class="card-icon">👑</div>
+                        <h3>Admin</h3>
+                        <p>Manage teachers and students</p>
+                        <a class="btn btn-primary" href="src/pages/login.html?role=admin">Admin Login</a>
+                    </div>
+                    
+                    <div class="login-card" data-role="teacher">
+                        <div class="card-icon">👨‍🏫</div>
+                        <h3>Teacher</h3>
+                        <p>Manage your appointments</p>
+                        <a class="btn btn-primary" href="src/pages/login.html?role=teacher">Teacher Login</a>
+                    </div>
+                    
+                    <div class="login-card" data-role="student">
+                        <div class="card-icon">👨‍🎓</div>
+                        <h3>Student</h3>
+                        <p>Book appointments</p>
+                        <a class="btn btn-primary" href="src/pages/login.html?role=student">Student Login</a>
+                    </div>
+                </div>
+
+                <!-- Registration Link for Students -->
+                <div class="register-link">
+                    <p>New student? <a href="src/pages/register.html">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Easy Scheduling</h3>
+                    <p>Book appointments with your teachers in just a few clicks</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Messaging</h3>
+                    <p>Send messages to communicate appointment purpose and details</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Real-time Updates</h3>
+                    <p>Get instant notifications about appointment status changes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access from anywhere using web or mobile devices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Login</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="loginForm" class="modal-body">
+                <input type="hidden" id="userRole" name="userRole" value="">
+                
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Student Registration</h2>
+                <span class="close" onclick="closeRegisterModal()">&times;</span>
+            </div>
+            <form id="registerForm" class="modal-body">
+                <div class="input-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" name="name" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regStudentId">Student ID</label>
+                    <input type="text" id="regStudentId" name="studentId" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="regDepartment">Department</label>
+                    <select id="regDepartment" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                        <option value="English">English</option>
+                        <option value="History">History</option>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeRegisterModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="src/js/config/firebase-config.js"></script>
+    <script type="module" src="src/js/utils/logger.js"></script>
+    <script type="module" src="src/js/utils/auth.js"></script>
+    <script type="module" src="src/js/utils/common.js"></script>
+    <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

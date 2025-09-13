@@ -1,0 +1,142 @@
+{
+    "name": "student-teacher-appointment-system",
+    "version": "1.0.0",
+    "description": "Web-based appointment booking system for students and teachers using Firebase",
+    "main": "index.html",
+    "type": "module",
+    "scripts": {
+      "dev": "firebase serve --only hosting",
+      "build": "npm run lint && npm run test",
+      "deploy": "firebase deploy",
+      "deploy:hosting": "firebase deploy --only hosting",
+      "deploy:firestore": "firebase deploy --only firestore",
+      "deploy:functions": "firebase deploy --only functions",
+      "test": "jest",
+      "test:watch": "jest --watch",
+      "test:coverage": "jest --coverage",
+      "lint": "eslint src/**/*.js",
+      "lint:fix": "eslint src/**/*.js --fix",
+      "emulators": "firebase emulators:start",
+      "emulators:exec": "firebase emulators:exec",
+      "backup": "node scripts/backup-firestore.js",
+      "setup": "npm install && firebase login && firebase init",
+      "docs": "jsdoc -c jsdoc.json",
+      "validate": "html-validate src/**/*.html"
+    },
+    "keywords": [
+      "appointment-booking",
+      "education",
+      "firebase",
+      "javascript",
+      "web-application",
+      "student-teacher"
+    ],
+    "author": {
+      "name": "Your Name",
+      "email": "your.email@example.com",
+      "url": "https://github.com/yourusername"
+    },
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/yourusername/student-teacher-appointment-system.git"
+    },
+    "bugs": {
+      "url": "https://github.com/yourusername/student-teacher-appointment-system/issues"
+    },
+    "homepage": "https://yourusername.github.io/student-teacher-appointment-system",
+    "engines": {
+      "node": ">=16.0.0",
+      "npm": ">=7.0.0"
+    },
+    "dependencies": {
+      "firebase": "^10.7.0"
+    },
+    "devDependencies": {
+      "@babel/core": "^7.23.0",
+      "@babel/preset-env": "^7.23.0",
+      "@firebase/rules-unit-testing": "^2.0.7",
+      "@types/jest": "^29.5.0",
+      "eslint": "^8.50.0",
+      "eslint-config-airbnb-base": "^15.0.0",
+      "eslint-plugin-import": "^2.28.0",
+      "firebase-tools": "^12.0.0",
+      "html-validate": "^8.0.0",
+      "jest": "^29.7.0",
+      "jest-environment-jsdom": "^29.7.0",
+      "jsdoc": "^4.0.0",
+      "prettier": "^3.0.0"
+    },
+    "jest": {
+      "testEnvironment": "jsdom",
+      "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"],
+      "collectCoverageFrom": [
+        "src/**/*.js",
+        "!src/**/*.test.js",
+        "!src/config/firebase-config.js"
+      ],
+      "coverageDirectory": "coverage",
+      "coverageReporters": ["text", "lcov", "html"],
+      "testMatch": [
+        "<rootDir>/tests/**/*.test.js"
+      ],
+      "moduleNameMapping": {
+        "^@/(.*)$": "<rootDir>/src/$1"
+      },
+      "transform": {
+        "^.+\\.js$": "babel-jest"
+      }
+    },
+    "eslintConfig": {
+      "extends": ["airbnb-base"],
+      "env": {
+        "browser": true,
+        "es2021": true,
+        "jest": true
+      },
+      "parserOptions": {
+        "ecmaVersion": "latest",
+        "sourceType": "module"
+      },
+      "rules": {
+        "no-console": "warn",
+        "no-unused-vars": "error",
+        "prefer-const": "error",
+        "no-var": "error",
+        "object-shorthand": "error",
+        "prefer-template": "error",
+        "template-curly-spacing": "error",
+        "arrow-spacing": "error",
+        "prefer-arrow-callback": "error",
+        "import/no-unresolved": "off",
+        "import/extensions": "off"
+      },
+      "globals": {
+        "firebase": "readonly",
+        "window": "readonly",
+        "document": "readonly",
+        "localStorage": "readonly",
+        "sessionStorage": "readonly",
+        "fetch": "readonly",
+        "FormData": "readonly",
+        "URLSearchParams": "readonly"
+      }
+    },
+    "prettier": {
+      "semi": true,
+      "trailingComma": "es5",
+      "singleQuote": true,
+      "printWidth": 80,
+      "tabWidth": 2,
+      "useTabs": false
+    },
+    "browserslist": [
+      "> 1%",
+      "last 2 versions",
+      "not dead"
+    ],
+    "funding": {
+      "type": "individual",
+      "url": "https://github.com/sponsors/yourusername"
+    }
+  }

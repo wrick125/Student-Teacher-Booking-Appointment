@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/student.css" />
+    <script type="module" src="../../js/config/firebase-config.js"></script>
+    <script type="module" src="../../js/utils/logger.js"></script>
+    <script type="module" src="../../js/modules/student/appointment-booking.js" defer></script>
+</head>
+<body>
+    <header class="app-header">
+        <h1>Book Appointment</h1>
+        <nav>
+            <a href="/src/pages/student/student-dashboard.html">Dashboard</a>
+            <a href="/src/pages/student/search-teachers.html">Search Teachers</a>
+        </nav>
+    </header>
+    <main class="container">
+        <form id="bookAppointmentForm" class="card">
+            <div class="form-field">
+                <label>Teacher</label>
+                <select id="teacher" required></select>
+            </div>
+            <div class="form-field">
+                <label>Date</label>
+                <input id="date" type="date" required />
+            </div>
+            <div class="form-field">
+                <label>Time</label>
+                <select id="timeSlot" required></select>
+            </div>
+            <div class="form-field">
+                <label>Purpose</label>
+                <input id="purpose" type="text" placeholder="Meeting purpose" />
+            </div>
+            <button class="btn" type="submit">Request Appointment</button>
+        </form>
+    </main>
+</body>
+</html>
+
+

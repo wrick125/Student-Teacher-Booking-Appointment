@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Appointments</title>
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/teacher.css" />
+    <script type="module" src="../../js/config/firebase-config.js"></script>
+    <script type="module" src="../../js/utils/logger.js"></script>
+    <script type="module" src="../../js/modules/teacher/appointment-management.js" defer></script>
+</head>
+<body>
+    <header class="app-header">
+        <h1>Manage Appointments</h1>
+        <nav>
+            <a href="/src/pages/teacher/teacher-dashboard.html">Dashboard</a>
+            <a href="/src/pages/teacher/view-messages.html">View Messages</a>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="card">
+            <h2>Pending Appointments</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentsTableBody"></tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
+
+
